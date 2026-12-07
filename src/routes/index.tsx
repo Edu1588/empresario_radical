@@ -27,6 +27,12 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+const WHATSAPP_NUMBER = "5511998933609";
+
+function getWhatsAppUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 const nav = [
   { id: "raiz", label: "Sintoma vs. Raiz" },
   { id: "radical", label: "Ser Radical" },
@@ -466,7 +472,12 @@ function Landing() {
               </a>
             ))}
           </nav>
-          <AnimatedButton href="#contato" className="btn-whatsapp min-h-0 py-3 px-6 text-[10px]">
+          <AnimatedButton
+            href={getWhatsAppUrl("Olá! Gostaria de falar com a equipe do Empresário Radical.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp min-h-0 py-3 px-6 text-[10px]"
+          >
             Falar com a equipe
           </AnimatedButton>
         </div>
@@ -764,7 +775,16 @@ function Landing() {
               ? `Você reconheceu sua empresa em ${marcados.length} ${marcados.length === 1 ? "situação" : "situações"}. Talvez seja hora de olhar para a raiz.`
               : "Se você reconheceu sua empresa em uma ou mais situações, talvez seja hora de olhar para a raiz."}
           </p>
-          <AnimatedButton href="#contato" className={`btn-whatsapp w-full max-w-[280px] sm:max-w-none sm:w-fit shrink-0 mx-auto sm:mx-0 [&>span.invisible]:px-7 [&>span.invisible]:py-3.5 ${marcados.length === 4 ? "animate-shake" : ""}`}>
+          <AnimatedButton
+            href={getWhatsAppUrl(
+              marcados.length > 0
+                ? `Olá! Fiz o diagnóstico no site do Empresário Radical e marquei ${marcados.length} ${marcados.length === 1 ? "situação" : "situações"}: ${marcados.map((idx) => `"${checklist[idx]}"`).join("; ")}. Quero entender meu cenário.`
+                : "Olá! Quero entender o cenário da minha empresa com o Empresário Radical."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn-whatsapp w-full max-w-[280px] sm:max-w-none sm:w-fit shrink-0 mx-auto sm:mx-0 [&>span.invisible]:px-7 [&>span.invisible]:py-3.5 ${marcados.length === 4 ? "animate-shake" : ""}`}
+          >
             QUERO ENTENDER MEU CENÁRIO
           </AnimatedButton>
         </div>
@@ -805,7 +825,12 @@ function Landing() {
                 </div>
               </dl>
               <div className="mt-auto pt-6">
-                <AnimatedButton href="#contato" className={`w-full ${s.accent === "red" ? "btn-red" : "btn-blue"} [&>span.invisible]:py-3.5`}>
+                <AnimatedButton
+                  href={getWhatsAppUrl(`Olá! Tenho interesse em ${s.title} e gostaria de falar com a equipe do Empresário Radical.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full ${s.accent === "red" ? "btn-red" : "btn-blue"} [&>span.invisible]:py-3.5`}
+                >
                   {s.cta}
                 </AnimatedButton>
               </div>
@@ -921,7 +946,12 @@ function Landing() {
         </div>
 
         <div className="reveal mt-12 flex justify-center w-full">
-          <AnimatedButton href="#contato" className="btn-blue w-fit [&>span.invisible]:px-10 [&>span.invisible]:py-4">
+          <AnimatedButton
+            href={getWhatsAppUrl("Olá! Gostaria de explorar mais conteúdos do Empresário Radical.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-blue w-fit [&>span.invisible]:px-10 [&>span.invisible]:py-4"
+          >
             Explorar todos os conteúdos
           </AnimatedButton>
         </div>
@@ -966,7 +996,12 @@ function Landing() {
           <p className="mx-auto mt-4 sm:mt-6 max-w-xl text-sm sm:text-base text-gray-400">
             O primeiro passo não é mudar tudo. É descobrir onde realmente está a raiz.
           </p>
-          <AnimatedButton href="#contato" className="btn-whatsapp w-full max-w-[280px] sm:max-w-none sm:w-fit mx-auto mt-8 sm:mt-9 [&>span.invisible]:px-4 sm:[&>span.invisible]:px-9 [&>span.invisible]:py-4 text-[10px] sm:text-xs md:text-sm">
+          <AnimatedButton
+            href={getWhatsAppUrl("Olá! Quero falar sobre minha empresa com a equipe do Empresário Radical.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp w-full max-w-[280px] sm:max-w-none sm:w-fit mx-auto mt-8 sm:mt-9 [&>span.invisible]:px-4 sm:[&>span.invisible]:px-9 [&>span.invisible]:py-4 text-[10px] sm:text-xs md:text-sm"
+          >
             QUERO FALAR SOBRE MINHA EMPRESA
           </AnimatedButton>
           <p className="mt-5 text-[10px] sm:text-xs text-gray-400">
